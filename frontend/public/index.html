@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d0e10" />
+    <meta
+      name="description"
+      content="Hackersona – Karanlık Ağdaki Kadim Kimliğini Deşifre Et"
+    />
+    
+    <!-- Mistik Tasarıma Uygun Fontlar -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Başlık için gotik/kadim havası veren fantezi fontu ve arayüz için temiz mono fontu -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <title>HACKERSONA // GORAŞ LAB</title>
+
+    <style>
+      /* ── GÖRSELDEKİ SİBER-OKÜLT ATMOSFERİN RENK PALETİ VE CSS AYARLARI ── */
+      body, html {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #0b0c0e; /* Görseldeki koyu mat masaüstü tonu */
+        font-family: 'JetBrains Mono', monospace;
+        color: #d1d5db;
+        overflow: hidden;
+      }
+
+      /* CRT Tarama ve Esrarengiz Işık Süzmesi Efekti */
+      .overlay-shadow {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at 30% 80%, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0.6) 70%);
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      /* Görseldeki Taş Tablet Görünümlü Preloader Katmanı */
+      .hackersona-preloader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #0d0f12;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+      }
+
+      /* Merkezdeki Ritüel Taş Tablet Alanı */
+      .ritual-slab {
+        background: linear-gradient(135deg, #1c1e22 0%, #131518 100%);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 4px;
+        box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 25px 50px -12px rgba(0,0,0,0.7);
+        padding: 40px;
+        max-width: 600px;
+        width: 90%;
+        text-align: center;
+        position: relative;
+        border-bottom: 3px solid #111316;
+      }
+
+      /* Görselin En Üstündeki Büyük İkonik "HACKERSONA" Başlığı */
+      .main-title {
+        font-family: 'Cinzel Decorative', serif;
+        font-size: 38px;
+        font-weight: 900;
+        color: #8c8f94; /* Taş rengi gri tonu */
+        letter-spacing: 6px;
+        margin: 0;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.8), 0 0 1px rgba(255,255,255,0.2);
+      }
+
+      /* "Karanlık Ağdaki Kadim Kimliğini Deşifre Et." Alt Başlığı */
+      .subtitle {
+        font-size: 13px;
+        color: #9ca3af;
+        letter-spacing: 2px;
+        margin-top: 8px;
+        margin-bottom: 35px;
+        opacity: 0.8;
+      }
+
+      /* Görselin Tam Ortasındaki Sihirli Parlayan Rün Çemberi (Animasyonlu) */
+      .rune-circle-wrapper {
+        position: relative;
+        width: 160px;
+        height: 160px;
+        margin: 0 auto 35px auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .rune-circle {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 2px dashed rgba(0, 255, 150, 0.2);
+        box-shadow: 0 0 20px rgba(0, 255, 150, 0.05), inset 0 0 20px rgba(138, 43, 226, 0.05);
+        animation: spinRunes 25s linear infinite;
+      }
+
+      /* Çemberin İçindeki Veba Doktoru Maskesi Silüeti (1-Bit Neon Geçişli) */
+      .avatar-silhouette {
+        width: 90px;
+        height: 90px;
+        background: radial-gradient(circle, rgba(138, 43, 226, 0.15) 0%, transparent 80%);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 1px solid rgba(0, 255, 150, 0.4);
+        box-shadow: 0 0 15px rgba(0, 255, 150, 0.15);
+        color: #00ff96;
+        font-size: 24px;
+        animation: pulseGlow 2s ease-in-out infinite alternate;
+      }
+
+      /* Görseldeki Rünik Detay Çizgileri */
+      .rune-text-divider {
+        font-size: 11px;
+        color: rgba(224, 130, 130, 0.4); /* Görseldeki soluk pembe/kırmızı rün tonu */
+        letter-spacing: 4px;
+        margin-bottom: 20px;
+      }
+
+      .loading-status {
+        font-size: 11px;
+        color: #6b7280;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+      }
+
+      /* ── ANİMASYONLAR ── */
+      @keyframes spinRunes {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      @keyframes pulseGlow {
+        from { transform: scale(0.96); box-shadow: 0 0 10px rgba(0, 255, 150, 0.1); border-color: rgba(0, 255, 150, 0.2); }
+        to { transform: scale(1.02); box-shadow: 0 0 25px rgba(138, 43, 226, 0.3); border-color: rgba(138, 43, 226, 0.5); }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Arka plan loş masa ışığı katmanı -->
+    <div class="overlay-shadow"></div>
+
+    <!-- React yüklenene kadar masanın üstünde duracak olan kadim tablet -->
+    <div id="ritual-preloader" class="hackersona-preloader">
+      <div class="ritual-slab">
+        
+        <!-- Üst Yazı Grubu -->
+        <h1 class="main-title">HACKERSONA</h1>
+        <div class="subtitle">Karanlık Ağdaki Kadim Kimliğini Deşifre Et.</div>
+
+        <!-- Görselin Kalbindeki Parlayan Rün Mührü -->
+        <div class="rune-circle-wrapper">
+          <div class="rune-circle"></div>
+          <!-- Veba doktorunu/Anonim cadıyı simgeleyen okült maske ikonu (Karakter kodu olarak yerleştirildi) -->
+          <div class="avatar-silhouette">𓅪</div>
+        </div>
+
+        <!-- Alt Bölüm: Siber Rün Çizgisi ve Durum Bilgisi -->
+        <div class="rune-text-divider">ᚠᚾᚱᛦᛒᛁᚴᚾᛏᚱᚠᚴᛦᚱᚠᚾᚱᛦ</div>
+        <div class="loading-status">RİTÜEL BAĞLANTISI KURULUYOR...</div>
+        
+      </div>
+    </div>
+    
+    <!-- React (App.js) HUD Arayüzünün Enjekte Olacağı Alan -->
+    <div id="root"></div>
+
+    <script>
+      // React derlenip her şey tarayıcıda hazır olduğunda tableti yumuşakça kaldırır
+      window.addEventListener('load', function() {
+        const preloader = document.getElementById('ritual-preloader');
+        if (preloader) {
+          setTimeout(() => {
+            preloader.style.opacity = '0';
+            setTimeout(() => preloader.remove(), 600);
+          }, 1200); // Görseldeki atmosferin tadını çıkarmak için ideal siber bekleme süresi
+        }
+      });
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+<script>
+  // Görseldeki özel yazı tiplerini Tailwind'e tanıtıyoruz
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+        }
+      }
+    }
+  }
+</script>
+  </body>
+</html>
